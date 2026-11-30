@@ -103,7 +103,7 @@ const result = calculateTotal(price, tax);
 - Resize/focus panes with mouse
 - `C-wo`: close all other windows
 
-### Tree Inspection
+### Tree Inspection (check again when 0.13 goes live)
 
 - `:Ex`: open explorer in current window
 - `:Vex`: vertical window

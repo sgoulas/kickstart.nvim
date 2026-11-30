@@ -28,7 +28,7 @@ vim.keymap.set('n', '<leader>[', '<C-t>', { desc = 'Go up: pop tag stack' })
 vim.keymap.set('n', '<BS>', '<C-^>', { desc = 'Alternate (previous) buffer' })
 
 -- Create a code snippet in visual mode
-vim.keymap.set('v', '<leader>cn', ':CarbonNow<CR>', { silent = true })
+vim.keymap.set('v', '<leader>cn', ':Freeze<CR>', { silent = true })
 
 -- Center line after search jump
 vim.keymap.set('n', 'n', 'nzz')

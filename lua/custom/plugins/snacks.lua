@@ -69,7 +69,7 @@ return {
       },
     },
     statuscolumn = {},
-    image = {},
+    image = { convert = { notify = true } },
     input = {},
     lazygit = {},
     explorer = {},

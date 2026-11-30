@@ -13,6 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 require 'custom.core.options'
 require 'custom.core.keymaps'
 require 'custom.core.autocmds'
+require 'custom.core.freeze'
 
 -- Setup lazy.nvim with plugins
 require('lazy').setup({
