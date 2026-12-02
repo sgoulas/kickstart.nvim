@@ -135,6 +135,34 @@ return {
             },
         }
 
+        --[[
+        Fix specific to the webapp project and its structure. In that repo,
+        packages/lib/tsconfig.json includes only packages/lib/src, so the tsc
+        server does not load the apps/baseline project when you open a
+        packages file. Find references then misses the usages in apps/baseline.
+        This opens one app file in a hidden buffer to load that project.
+        Removing this fix means fixing the project layout in the webapp itself.
+        --]]
+        vim.api.nvim_create_autocmd('LspAttach', {
+            group = vim.api.nvim_create_augroup('webapp-load-app-project', { clear = true }),
+            callback = function(event)
+                local client = vim.lsp.get_client_by_id(event.data.client_id)
+                if not client or client.name ~= 'tsc' then
+                    return
+                end
+
+                local anchor = client.root_dir .. '/apps/baseline/sentry.edge.config.ts'
+                if vim.fn.filereadable(anchor) == 0 then
+                    return
+                end
+
+                local buf = vim.fn.bufadd(anchor)
+                vim.fn.bufload(buf)
+                vim.bo[buf].filetype = 'typescript'
+                vim.lsp.buf_attach_client(buf, client.id)
+            end,
+        })
+
         -- Register mjs filetype
         vim.filetype.add({
             extension = {
